@@ -1,0 +1,6 @@
+configuration:
+  pageTitle: Mei Mei Incremental
+  theme:
+    colors:
+      lightMode:
+        light: "#ffffff"
