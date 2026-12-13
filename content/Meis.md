@@ -2,216 +2,194 @@
 title: Meis
 ---
 
-Collectible Meis are separate from the starter [[Currencies|Meis currency]]. Every Mei adds a bonus and belongs to a rarity tier.
+Collectible Meis are separate from the starter [[Currencies|Meis currency]]. Every Mei is a **mutation** that adds a permanent bonus to your production and click power, and each one belongs to a rarity tier. There are **210 mutations** across **22 rarity tiers**.
+
+## How Bonuses Work
+
+- Each owned copy of a Mei adds its **Bonus** (0.01 = +1%).
+- Only the first **10 copies** of each Mei count.
+- Total multiplier = `1 + (sum of all bonuses) × (1 + Gene Lab × 0.03 + Gene Splice × 0.04)`, capped at **×100,000**.
+- This multiplier applies to both production and click power.
 
 ## How to Obtain Meis
 
-- **Opening Packs:** Every pack can drop any Mei, and better packs increase luck and minimum rarity.
-- **Wandering Meis:** Random on-screen spawns that give Meis currency, trigger a frenzy, and grant a Mei discovery.
-- **Special Luck Drops:** High-luck packs have a separate rare chance to award special sets and items.
-- **Merging & Reality Fusion:** Convert run progress into permanent multipliers to push further toward rarer rolls.
+| Source | Details |
+| :--- | :--- |
+| **Mei Packs** | Every pack can drop any Mei. Better packs have more luck and a higher focus tier. See [Packs](#packs). |
+| **ƒ Packs** | Same mutation pool with much higher luck, plus a separate chance for a [Special Mei](#special-meis). |
+| **Mutation Event** | Every 60–120 seconds there is a **20%** chance (+1.2% per Scout, +2% per Scout's Eye rank) that one random Mei is granted. It rolls with Starter Pack weights and your current luck. |
+
+**Wandering Meis** (golden Meis that appear on screen) do **not** give Meis. Once one spawns, you have 12 seconds to click it. It has a **55%** chance to give currency, and a **45%** chance to start a Frenzy (×7 production for 20s, extended by Frenzy Master and Frenzy Fuel). The first one appears after about 45 seconds, then every 80–160 seconds (shortened by Hunters).
+
+## Rarity & Odds
+
+Each tier has a base weight **per Mei**. Mei Statues (merging) and ƒ (fusion) raise your pack luck over time. The percentages below are approximate and assume luck ×1 with no focus bonus.
+
+| # | Tier | Weight (per Mei) | Approx. tier chance |
+| :-: | :--- | :--- | :--- |
+| 1 | Common | 1000 | 62.7% |
+| 2 | Uncommon | 450 | 24.2% |
+| 3 | Rare | 160 | 9.3% |
+| 4 | Epic | 60 | 2.7% |
+| 5 | Legendary | 20 | 0.81% |
+| 6 | Mythical | 6 | 0.24% |
+| 7 | Divine | 1.8 | 0.056% |
+| 8 | Celestial | 0.5 | 0.016% |
+| 9 | Exotic | 0.12 | 0.0032% |
+| 10 | Transcendent | 0.02 | 0.00045% |
+| 11 | SECRET | 0.003 | 0.00008% |
+| 12–22 | Uber → Nonpareil | By "1 in X" (see below) | — |
+
+### "1 in X" Mei odds
+
+Tiers 12 and above use a **nominal "1 in X"** value. This is the number shown in the in-game Collection menu.
+
+- The real roll odds are compressed. A Mei with nominal odds `N` is actually rolled at about `1 in 5×10⁷ × 40,000^p`, where `p = ln(N / 5×10⁷) / ln(10⁶³ / 5×10⁷)`.
+- Examples: Devil Mei (nominal 5×10⁷) is really 1 in 5×10⁷, Forbidden Mei (nominal 1×10⁹) is about 1 in 6.4×10⁷, and Omnipotent Mei (nominal 1×10⁶³) is about 1 in 2×10¹².
+- Mei above 1×10⁶³ (Ouroboros, Akashic, Eschaton, MeiMei) go past that 2×10¹² cap and are rarer still.
+- Pack luck scales higher tiers more strongly: `weight × luck^((tier − 1) × 0.25)`.
+- In the Collection menu, undiscovered tier 11+ Meis show "Unknown rarity".
+
+### Tier name aliases
+
+Some tiers were renamed in-game. Older notes may use the previous names.
+
+| In-game name | Previous name |
+| :--- | :--- |
+| Eldritch | Impossible |
+| Abyssal | Unobtainable |
+| Primordial | Inexistent |
+| Ineffable | Unnatural |
+| Cataclysmic | Super-Impossible |
+| Apotheosis | Strongly-Impossible |
+
+## Packs
+
+Pack weight = `Mei weight × (luck^((tier − 1) × 0.25)) × focus`. The focus multiplier is `1 + (focus tier − 1) × 0.12`, applied to Meis of the focus tier or higher.
+
+| Pack | Cost | Luck | Focus tier |
+| :--- | :--- | :--- | :--- |
+| Starter | 5M | ×0.9 | Common |
+| Basic | 250M | ×1 | Common |
+| Royal | 25B | ×1.25 | Common |
+| Cosmic | 2.5T | ×1.4 | Uncommon |
+| Void | 2.5e15 | ×1.6 | Rare |
+| Divine | 2.5e18 | ×1.8 | Epic |
+| Infinity | 2.5e22 | ×2 | Legendary |
+| Omega | 2.5e27 | ×2.2 | Mythical |
+| Eclipse | 2.5e32 | ×2.4 | Divine |
+| Genesis | 2.5e38 | ×2.6 | Celestial |
+| Paradox | 2.5e45 | ×2.8 | Exotic |
+| Final | 2.5e55 | ×3 | Transcendent |
+| Uber | 2.5e62 | ×3.2 | Uber |
+| Eldritch | 2.5e70 | ×3.4 | Eldritch |
+| Abyssal | 2.5e78 | ×3.6 | Abyssal |
+| Primordial | 2.5e85 | ×3.8 | Primordial |
+| Ineffable | 2.5e91 | ×4 | Ineffable |
+| Cataclysmic | 2.5e95 | ×8 | Cataclysmic |
+| Apotheosis | 2.5e98 | ×25 | Apotheosis |
+| Ouroboros | 2.5e110 | ×30 | Ouroboros |
+| Akashic | 2.5e125 | ×35 | Akashic |
+| Eschaton | 2.5e145 | ×40 | Eschaton |
+| Mei | 1e300 | ×1500 | None |
+
+Pack luck is multiplied by `1 +` the following bonuses:
+
+- Lucky Charm: +3% per level
+- Scholars: +0.5% each
+- Fortune skill: +4% per rank
+- Anomalies set bonus
+
+Prices are reduced by Packers (−0.6% each) and Pack Saver (−1% per rank), up to −25%.
+
+### ƒ Packs
+
+| Pack | Cost (ƒ) | Luck | Focus tier | Special chance |
+| :--- | :--- | :--- | :--- | :--- |
+| Fortune | 2,500 | ×100 | Celestial | 0.2% |
+| Fate | 50,000 | ×250 | SECRET | 0.5% |
+| Fable | 800,000 | ×600 | Abyssal | 1.2% |
+| Fantasia | 15M | ×1,500 | Cataclysmic | 3% |
+| Fathom | 400M | ×4,000 | Ouroboros | 7.5% |
+| Finality | 15B | ×12,000 | Akashic | 15% |
+
+Special chance is checked once per pack opened, and Collector's Eye adds +0.1% per level (max 50%).
 
 ## Common
 
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Glowing Mei | 0.01 | Weight 100 | Packs / Wandering Mei |
-| Golden Mei | 0.015 | Weight 100 | Packs / Wandering Mei |
-| Pastel Mei | 0.008 | Weight 100 | Packs / Wandering Mei |
-| Sleepy Mei | 0.009 | Weight 100 | Packs / Wandering Mei |
-| Bubble Mei | 0.01 | Weight 100 | Packs / Wandering Mei |
-| Cotton Mei | 0.009 | Weight 100 | Packs / Wandering Mei |
-| Peachy Mei | 0.01 | Weight 100 | Packs / Wandering Mei |
-| Cloudy Mei | 0.008 | Weight 100 | Packs / Wandering Mei |
-| Sprinkle Mei | 0.012 | Weight 100 | Packs / Wandering Mei |
-| Toasty Mei | 0.009 | Weight 100 | Packs / Wandering Mei |
-| Lemon Mei | 0.011 | Weight 100 | Packs / Wandering Mei |
-| Berry Mei | 0.012 | Weight 100 | Packs / Wandering Mei |
+Weight 1000 each.
+
+| Name | Bonus |
+| :--- | :--- |
+| Pastel Mei | 0.008 |
+| Cloudy Mei | 0.008 |
+| Sleepy Mei | 0.009 |
+| Cotton Mei | 0.009 |
+| Toasty Mei | 0.009 |
+| Glowing Mei | 0.01 |
+| Bubble Mei | 0.01 |
+| Peachy Mei | 0.01 |
+| Honey Mei | 0.01 |
+| Lemon Mei | 0.011 |
+| Sunny Mei | 0.011 |
+| Sprinkle Mei | 0.012 |
+| Berry Mei | 0.012 |
+| Golden Mei | 0.015 |
 
 ## Uncommon
 
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Slime Mei | 0.018 | Weight 45 | Packs / Wandering Mei |
-| Fuzzy Mei | 0.016 | Weight 45 | Packs / Wandering Mei |
-| Frosty Mei | 0.018 | Weight 45 | Packs / Wandering Mei |
-| Minty Mei | 0.02 | Weight 45 | Packs / Wandering Mei |
-| Mochi Mei | 0.017 | Weight 45 | Packs / Wandering Mei |
-| Jelly Mei | 0.019 | Weight 45 | Packs / Wandering Mei |
-| Bamboo Mei | 0.016 | Weight 45 | Packs / Wandering Mei |
-| Candy Mei | 0.02 | Weight 45 | Packs / Wandering Mei |
-| Mossy Mei | 0.017 | Weight 45 | Packs / Wandering Mei |
-| Pixel Mei | 0.018 | Weight 45 | Packs / Wandering Mei |
+Weight 450 each.
+
+| Name | Bonus |
+| :--- | :--- |
+| Fuzzy Mei | 0.016 |
+| Bamboo Mei | 0.016 |
+| Mochi Mei | 0.017 |
+| Mossy Mei | 0.017 |
+| Seashell Mei | 0.017 |
+| Slime Mei | 0.018 |
+| Frosty Mei | 0.018 |
+| Pixel Mei | 0.018 |
+| Lilac Mei | 0.018 |
+| Jelly Mei | 0.019 |
+| Minty Mei | 0.02 |
+| Candy Mei | 0.02 |
 
 ## Rare
 
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Cosmic Mei | 0.04 | Weight 10 | Packs / Wandering Mei |
-| Lava Mei | 0.035 | Weight 10 | Packs / Wandering Mei |
-| Electric Mei | 0.045 | Weight 10 | Packs / Wandering Mei |
-| Crystal Mei | 0.05 | Weight 10 | Packs / Wandering Mei |
-| Ocean Mei | 0.038 | Weight 10 | Packs / Wandering Mei |
-| Thunder Mei | 0.042 | Weight 10 | Packs / Wandering Mei |
-| Aurora Mei | 0.048 | Weight 10 | Packs / Wandering Mei |
-| Coral Mei | 0.037 | Weight 10 | Packs / Wandering Mei |
-| Amber Mei | 0.04 | Weight 10 | Packs / Wandering Mei |
-| Ghost Mei | 0.044 | Weight 10 | Packs / Wandering Mei |
-| Opal Mei | 0.05 | Weight 10 | Packs / Wandering Mei |
+Weight 160 each.
+
+| Name | Bonus |
+| :--- | :--- |
+| Lava Mei | 0.035 |
+| Coral Mei | 0.037 |
+| Ocean Mei | 0.038 |
+| Cosmic Mei | 0.04 |
+| Amber Mei | 0.04 |
+| Ember Mei | 0.041 |
+| Thunder Mei | 0.042 |
+| Ghost Mei | 0.044 |
+| Electric Mei | 0.045 |
+| Sapphire Mei | 0.046 |
+| Aurora Mei | 0.048 |
+| Crystal Mei | 0.05 |
+| Opal Mei | 0.05 |
 
 ## Epic
 
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Rainbow Mei | 0.07 | Tier weight | Packs / Wandering Mei |
-| Neon Mei | 0.065 | Tier weight | Packs / Wandering Mei |
-| Shadow Mei | 0.075 | Tier weight | Packs / Wandering Mei |
-| Sakura Mei | 0.08 | Tier weight | Packs / Wandering Mei |
-| Vaporwave Mei | 0.07 | Tier weight | Packs / Wandering Mei |
-| Stardust Mei | 0.068 | Tier weight | Packs / Wandering Mei |
-| Royal Mei | 0.075 | Tier weight | Packs / Wandering Mei |
-| Cyber Mei | 0.072 | Tier weight | Packs / Wandering Mei |
-| Inferno Mei | 0.08 | Tier weight | Packs / Wandering Mei |
+Weight 60 each.
 
-## Legendary
+| Name | Bonus |
+| :--- | :--- |
+| Neon Mei | 0.065 |
+| Stardust Mei | 0.068 |
+| Rainbow Mei | 0.07 |
+| Vaporwave Mei | 0.07 |
+| Cyber Mei | 0.072 |
+| Twilight Mei | 0.074 |
+| Shadow Mei | 0.075 |
+| Royal Mei | 0.075 |
+| Sakura Mei | 0.08 |
+| Inferno Mei | 0.08 |
 
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Void Mei | 0.1 | Tier weight | Packs / Wandering Mei |
-| Diamond Mei | 0.14 | Tier weight | Packs / Wandering Mei |
-| Solar Mei | 0.11 | Tier weight | Packs / Wandering Mei |
-| Lunar Mei | 0.12 | Tier weight | Packs / Wandering Mei |
-| Dragon Mei | 0.13 | Tier weight | Packs / Wandering Mei |
-| Titan Mei | 0.12 | Tier weight | Packs / Wandering Mei |
-| Storm Mei | 0.11 | Tier weight | Packs / Wandering Mei |
-| Oracle Mei | 0.15 | Tier weight | Packs / Wandering Mei |
-
-## Mythical
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Angelic Mei | 0.2 | Tier weight | Packs / Wandering Mei |
-| Glitched Mei | 0.25 | Tier weight | Packs / Wandering Mei |
-| Phoenix Mei | 0.22 | Tier weight | Packs / Wandering Mei |
-| Quantum Mei | 0.28 | Tier weight | Packs / Wandering Mei |
-| Mirage Mei | 0.21 | Tier weight | Packs / Wandering Mei |
-| World Tree Mei | 0.24 | Tier weight | Packs / Wandering Mei |
-| Paradox Mei | 0.27 | Tier weight | Packs / Wandering Mei |
-| Starforged Mei | 0.3 | Tier weight | Packs / Wandering Mei |
-
-## Divine
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Ancient Mei | 0.35 | Tier weight | Packs / Wandering Mei |
-| Seraph Mei | 0.38 | Tier weight | Packs / Wandering Mei |
-| Chrono Mei | 0.42 | Tier weight | Packs / Wandering Mei |
-| Halo Mei | 0.36 | Tier weight | Packs / Wandering Mei |
-| Empyrean Mei | 0.4 | Tier weight | Packs / Wandering Mei |
-| Ascended Mei | 0.45 | Tier weight | Packs / Wandering Mei |
-
-## Celestial
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Prismatic Mei | 0.5 | Weight 0.5 | Packs / Wandering Mei |
-| Galactic Mei | 0.55 | Weight 0.5 | Packs / Wandering Mei |
-| Nebula Mei | 0.6 | Weight 0.5 | Packs / Wandering Mei |
-| Supernova Mei | 0.58 | Weight 0.5 | Packs / Wandering Mei |
-| Quasar Mei | 0.52 | Weight 0.5 | Packs / Wandering Mei |
-| Pulsar Mei | 0.56 | Weight 0.5 | Packs / Wandering Mei |
-
-## Exotic
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Infinity Mei | 0.75 | Weight 0.12 | Packs / Wandering Mei |
-| Eclipse Mei | 0.85 | Weight 0.12 | Packs / Wandering Mei |
-| Timeless Mei | 0.8 | Weight 0.12 | Packs / Wandering Mei |
-| Multiverse Mei | 0.9 | Weight 0.12 | Packs / Wandering Mei |
-| Overmind Mei | 0.95 | Weight 0.12 | Packs / Wandering Mei |
-
-## Transcendent
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Omega Mei | 1.1 | Tier weight | Packs / Wandering Mei |
-| Genesis Mei | 1.3 | Tier weight | Packs / Wandering Mei |
-| Apex Mei | 1.2 | Tier weight | Packs / Wandering Mei |
-| Ultima Mei | 1.5 | Tier weight | Packs / Wandering Mei |
-
-## SECRET
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| ??? Mei | 1 | Tier weight | Packs / Wandering Mei |
-| Mei.exe | 1.5 | Tier weight | Packs / Wandering Mei |
-| Error Mei | 1.4 | Tier weight | Packs / Wandering Mei |
-| Mei 404 | 1.2 | Tier weight | Packs / Wandering Mei |
-| Null Mei | 1.8 | Tier weight | Packs / Wandering Mei |
-
-## Uber
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Devil Mei | 2 | 1 in 5e7 | Packs / Wandering Mei |
-| Centurial Mei | 2.1 | 1 in 8e7 | Packs / Wandering Mei |
-| Sidereum Mei | 2.2 | 1 in 1e8 | Packs / Wandering Mei |
-| Celestial Mei | 2.3 | 1 in 1.2e8 | Packs / Wandering Mei |
-| Deity Mei | 2.4 | 1 in 1.5e8 | Packs / Wandering Mei |
-| Godforsaken Mei | 2.6 | 1 in 2.5e8 | Packs / Wandering Mei |
-| Unreal Mei | 2.7 | 1 in 5e8 | Packs / Wandering Mei |
-| Omniscient Mei | 2.9 | 1 in 7.5e8 | Packs / Wandering Mei |
-| Forbidden Mei | 3 | 1 in 1e9 | Packs / Wandering Mei |
-| Theoretical Mei | 3.2 | 1 in 3e9 | Packs / Wandering Mei |
-
-## Impossible (Alias)
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Immeasurable Mei | 4 | 1 in 6e9 | Packs / Wandering Mei |
-| Hunter Mei | 4.2 | 1 in 8e9 | Packs / Wandering Mei |
-| Omega Prime Mei | 4.5 | 1 in 1e10 | Packs / Wandering Mei |
-| Ascendent Mei | 4.7 | 1 in 1.11e10 | Packs / Wandering Mei |
-| Unmatched Mei | 5 | 1 in 1.5e10 | Packs / Wandering Mei |
-| Infinite Mei | 5.4 | 1 in 2.5e10 | Packs / Wandering Mei |
-| Praiseworthy Mei | 5.8 | 1 in 3.15e10 | Packs / Wandering Mei |
-
-## Unobtainable (Alias)
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Monolith Mei | 7 | 1 in 1e11 | Packs / Wandering Mei |
-| Aquatic Mei | 7.5 | 1 in 3.37e11 | Packs / Wandering Mei |
-| Absolute Mei | 8 | 1 in 1e12 | Packs / Wandering Mei |
-| Arcane Mei | 9 | 1 in 3.3e13 | Packs / Wandering Mei |
-| Liminal Mei | 9.5 | 1 in 1e14 | Packs / Wandering Mei |
-| Ultimate Mei | 10 | 1 in 1.75e14 | Packs / Wandering Mei |
-| Beyond Mei | 11 | 1 in 3.5e14 | Packs / Wandering Mei |
-| Immortal Mei | 11.5 | 1 in 5e14 | Packs / Wandering Mei |
-| Zenith Mei | 12 | 1 in 7.05e14 | Packs / Wandering Mei |
-| Paradox Prime Mei | 13 | 1 in 8e14 | Packs / Wandering Mei |
-
-## Inexistent (Alias)
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Universal Mei | 15 | 1 in 1e15 | Packs / Wandering Mei |
-| Indescribable Mei | 16 | 1 in 2.5e15 | Packs / Wandering Mei |
-| Diamond Prime Mei | 17 | 1 in 1e16 | Packs / Wandering Mei |
-| Starscourge Mei | 18 | 1 in 5e16 | Packs / Wandering Mei |
-| Virtual Mei | 19 | 1 in 1e17 | Packs / Wandering Mei |
-| Unfathomable Mei | 20 | 1 in 2e17 | Packs / Wandering Mei |
-| Exponential Mei | 22 | 1 in 4e17 | Packs / Wandering Mei |
-
-## Unnatural (Alias) & Higher Tiers
-
-| Name | Bonus | Rarity | Obtain |
-| :--- | :--- | :--- | :--- |
-| Undefined Mei | 24 | 1 in 6e17 | Packs / Wandering Mei |
-| Unknowable Mei | 26 | 1 in 1e18 | Packs / Wandering Mei |
-| Universal Manipulating Mei | 28 | 1 in 1.2e20 | Packs / Wandering Mei |
-| Universe Corruption Mei | 30 | 1 in 3.03e20 | Packs / Wandering Mei |
-| Chromatic Mei | 32 | 1 in 7.07e20 | Packs / Wandering Mei |
-| Permafrost Mei | 34 | 1 in 1e21 | Packs / Wandering Mei |
-| Absurd Mei | — | — | Packs / Wandering Mei |
+##
