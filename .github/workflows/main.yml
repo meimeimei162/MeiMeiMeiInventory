@@ -19,17 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Build site with Quartz
         uses: quartz-community/action@v1
-
-      - name: Upload built site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
 
   deploy:
     needs: build
@@ -40,4 +35,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
