@@ -1,9 +1,9 @@
 ---
-title: My Game Wiki
+title: Mei Mei Incremental
 ---
 
-Welcome to the wiki for my game.
+This is the official wiki for "Mei Mei Incremental", A Roblox Game by @ItssMariGold.
 
-## Pages
-- [[Items]]
-- [[Characters]]
+## Deposits:
+- [[Currencies]]
+- [[Meis]]
