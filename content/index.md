@@ -7,3 +7,4 @@ This is the official wiki for "Mei Mei Incremental", A Roblox Game by @ItssMariG
 ## Pages:
 - [[Currencies]]
 - [[Meis]]
+- [[Collection]]
