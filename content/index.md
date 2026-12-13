@@ -17,9 +17,12 @@ In Mei Mei Incremental you click and buy Mei tiers to earn Meis, open packs to d
 
 > [!tip] Saving
 > The game autosaves every 30 seconds to your active slot, and you have 5 save slots.
->
+
 > [!tip] Games
 > To see all different times of games, go to [[Game Directories]]
+
+> [!warning] Updates
+> The game itself can get updates and make this wiki outdated, which is why theres a [[Changelog]]!
 
 ## Pages
 
