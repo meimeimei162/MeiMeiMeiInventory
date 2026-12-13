@@ -1,23 +1,92 @@
-// Save as quartz/styles/custom.scss
+// ============================================================
+//  Wikipedia-style theme for Quartz
+//  Save as: quartz/styles/custom.scss
+//
+//  1. Tokens          5. Links
+//  2. Base            6. Content blocks (tables, quotes, code)
+//  3. Layout          7. UI chrome (tags, popovers, footer)
+//  4. Table of contents / headings
+// ============================================================
+
+
+// ── 1. Tokens ───────────────────────────────────────────────
 $serif: "Linux Libertine", "Georgia", "Times", serif;
 $sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$border: #a2a9b1;
 
+$border: #a2a9b1;
+$border-soft: #eaecf0;
+$surface: #f8f9fa;
+$page-bg: #f6f6f6;
+$text: #202122;
+$muted: #54595d;
+$link: #0645ad;
+$link-hover: #3366cc;
+$link-visited: #0b0080;
+
+$sidebar-width: 15rem;
+$desktop: 801px;
+
+
+// ── 2. Base ─────────────────────────────────────────────────
 html,
 body {
-  background: #f6f6f6;
+  background: $page-bg;
+  color: $text;
   font-family: $sans;
   font-size: 14px;
   line-height: 1.6;
-  color: #202122;
 }
 
-// White "paper" panel like Wikipedia's content area
+
+// ── 3. Layout ───────────────────────────────────────────────
+// Left column: page title/search on top, table of contents below.
+// Right column: the article on a white "paper" panel.
+@media (min-width: $desktop) {
+  #quartz-body {
+    display: grid;
+    grid-template-areas: none;
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+    row-gap: 1rem;
+    align-items: start;
+  }
+
+  // Page title, search, navigation
+  .sidebar.left {
+    grid-area: auto;
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    width: auto;
+    padding: 0;
+  }
+
+  // Table of contents (moved from the right side)
+  .sidebar.right {
+    grid-area: auto;
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 1rem;
+    width: auto;
+    padding: 0;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+
+  // Article
+  #quartz-body .center {
+    grid-area: auto;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
 #quartz-body .center {
-  background: #ffffff;
+  background: #fff;
   border: 1px solid $border;
-  border-right: 0;
-  padding: 1.25rem 1.5rem 2rem;
+  padding: 1.25rem 1.75rem 2rem;
   margin-top: 1rem;
 }
 
@@ -27,7 +96,50 @@ body {
   font-size: 1.6rem;
 }
 
-// Headings: serif h1/h2 with the thin rule underneath
+
+// ── 4. Table of contents / headings ────────────────────────
+.toc {
+  font-size: 0.85rem;
+  border-left: 1px solid $border-soft;
+  padding-left: 0.75rem;
+
+  .toc-header {
+    padding: 0;
+    margin-bottom: 0.4rem;
+
+    h3 {
+      font-family: $sans;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  .toc-content {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      margin: 0.15rem 0;
+    }
+
+    // Indent by heading depth
+    .depth-1 { padding-left: 0.9rem; }
+    .depth-2 { padding-left: 1.8rem; }
+    .depth-3 { padding-left: 2.7rem; }
+
+    a {
+      color: $link;
+
+      &.in-view {
+        font-weight: 700;
+        color: $text;
+      }
+    }
+  }
+}
+
 h1,
 h2,
 h3,
@@ -48,39 +160,36 @@ h2 {
   margin-top: 1em;
 }
 
-h1 {
-  font-size: 1.8rem;
-}
-h2 {
-  font-size: 1.5rem;
-}
-h3 {
-  font-family: $sans;
-  font-weight: 700;
-  font-size: 1.2rem;
-  margin-top: 1em;
-}
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.5rem; }
+
+h3,
 h4,
 h5,
 h6 {
   font-family: $sans;
   font-weight: 700;
-  font-size: 1rem;
 }
 
-// Links
+h3 { font-size: 1.2rem; margin-top: 1em; }
+h4,
+h5,
+h6 { font-size: 1rem; }
+
+
+// ── 5. Links ────────────────────────────────────────────────
 a {
-  color: #0645ad;
-  text-decoration: none;
+  color: $link;
   background: none;
+  text-decoration: none;
 
   &:hover {
-    color: #3366cc;
+    color: $link-hover;
     text-decoration: underline;
   }
 
   &:visited {
-    color: #0b0080;
+    color: $link-visited;
   }
 
   &.external::after {
@@ -93,9 +202,10 @@ a {
   }
 }
 
-// Wikitable look for all tables
+
+// ── 6. Content blocks ──────────────────────────────────────
 table {
-  background: #f8f9fa;
+  background: $surface;
   border: 1px solid $border;
   border-collapse: collapse;
   margin: 1em 0;
@@ -107,22 +217,27 @@ table {
   }
 
   th {
-    background: #eaecf0;
-    text-align: center;
+    background: $border-soft;
     font-weight: 700;
+    text-align: center;
   }
 }
 
-// Infobox: put `<div class="infobox">` in a note, or style a right-floated blockquote
-.infobox,
-blockquote {
-  background: #f8f9fa;
+blockquote,
+.infobox {
+  background: $surface;
   border: 1px solid $border;
   padding: 0.6em 1em;
   margin: 0.5em 0 1em;
   font-size: 0.9rem;
 }
 
+blockquote {
+  border-left: 4px solid $border;
+  color: $muted;
+}
+
+// Usage: <div class="infobox">…</div>
 .infobox {
   float: right;
   clear: right;
@@ -130,25 +245,19 @@ blockquote {
   margin-left: 1.4em;
 }
 
-blockquote {
-  border-left: 4px solid $border;
-  color: #54595d;
-}
-
-// Code
 code,
 pre {
-  background: #f8f9fa;
-  border: 1px solid #eaecf0;
+  background: $surface;
+  border: 1px solid $border-soft;
   border-radius: 2px;
 }
 
-// Tag pills and popovers: flatten them out
-.tags > .tag-link,
+
+// ── 7. UI chrome ───────────────────────────────────────────
 .tag-link {
+  background: $border-soft;
+  color: $link;
   border-radius: 2px;
-  background: #eaecf0;
-  color: #0645ad;
 }
 
 .popover > .popover-inner {
@@ -157,15 +266,9 @@ pre {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-// Sidebar reads like Wikipedia's left nav
-.sidebar.left {
-  font-size: 0.85rem;
-}
-
-// Footer
 footer {
-  font-size: 0.8rem;
-  color: #54595d;
   border-top: 1px solid $border;
+  color: $muted;
+  font-size: 0.8rem;
   padding-top: 1rem;
 }
