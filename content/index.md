@@ -33,6 +33,7 @@ In Mei Mei Incremental you click and buy Mei tiers to earn Meis, open packs to d
 | [[Packs]] | Pack prices, luck, focus tiers and odds |
 | [[Tiers]] | All Mei and ƒ tiers, with costs and a flowchart |
 | [[Collection]] | Tracking the Meis you have discovered |
+| [[Calculator]] | Used to calculate most things ingame |
 
 ## About this wiki
 
