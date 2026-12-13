@@ -23,6 +23,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Generate changelog
+        run: node scripts/generate-changelog.mjs
+
       - name: Build site with Quartz
         uses: quartz-community/action@v1
 
