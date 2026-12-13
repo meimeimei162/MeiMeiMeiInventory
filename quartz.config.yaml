@@ -1,25 +1,30 @@
 extends: default
 
+# ─── Site ────────────────────────────────────────────────
 configuration:
   pageTitle: Mei Mei Incremental
+
+  # ─── Theme ─────────────────────────────────────────────
   theme:
     typography:
-      header: "Linux Libertine"      # swapped to a serif stack in custom.scss
+      header: "Linux Libertine"   # serif stack is set in custom.scss
       body: "Source Sans 3"
       code: "IBM Plex Mono"
+
     colors:
       lightMode: &wikiPalette
-        light: "#ffffff"        # article background
-        lightgray: "#eaecf0"    # table headers, code blocks
-        gray: "#54595d"         # muted text
-        darkgray: "#202122"     # body text
-        dark: "#000000"         # headings
-        secondary: "#0645ad"    # links (Wikipedia blue)
-        tertiary: "#3366cc"     # link hover
+        light: "#ffffff"          # article background
+        lightgray: "#eaecf0"      # table headers, code blocks
+        gray: "#54595d"           # muted text
+        darkgray: "#202122"       # body text
+        dark: "#000000"           # headings
+        secondary: "#0645ad"      # links
+        tertiary: "#3366cc"       # link hover
         highlight: "rgba(51, 102, 204, 0.12)"
         textHighlight: "#fef6e7"
-      darkMode: *wikiPalette
+      darkMode: *wikiPalette      # same palette; darkmode plugin is off
 
+# ─── Plugins ─────────────────────────────────────────────
 plugins:
   - source: "@quartz-community/graph"
     enabled: false
