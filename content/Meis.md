@@ -2,14 +2,14 @@
 title: Meis
 ---
 
-Collectible Meis are distinct from the starter [[Currencies|Meis currency]]. Every Mei provides a `bonus` stat and belongs to a rarity tier defined in `RARITIES` (with higher tiers aliased via `RARITY_ALIASES`).
+Collectible Meis are separate from the starter [[Currencies|Meis currency]]. Every Mei adds a bonus and belongs to a rarity tier.
 
 ## How to Obtain Meis
 
-- **Opening Packs (`PACK_LIST`):** Every pack can drop any Mei; higher-tier packs raise luck and minimum rarity (`luck`, `minRarity`). Odds scale using each Mei's rarity weight or explicit `oneIn` value (with `SCALE_TOP = 1e63` scaling for ultra-rare entries).
-- **Wandering Meis:** Random on-screen spawns (`WANDER_CHANCE = 0.04`, modified by the `scouts` skill rank and `luck`) that grant Meis currency, trigger a frenzy (`FRENZY_TIME`, `FRENZY_MULT`), and award a Mei discovery.
-- **Special Luck Drops:** Packs with high luck also roll a separate rare chance (using `SPECIAL_LUCK_POWER`) at special sets/items (`F.SETS`).
-- **Merging & Reality Fusion:** Merging (`MERGE_DIVISOR = 500000`) and Reality Fusion (`FUSE_MIN`) convert run progress into permanent multipliers and unlock higher progression toward rarer rolls.
+- **Opening Packs:** Every pack can drop any Mei, and better packs increase luck and minimum rarity.
+- **Wandering Meis:** Random on-screen spawns that give Meis currency, trigger a frenzy, and grant a Mei discovery.
+- **Special Luck Drops:** High-luck packs have a separate rare chance to award special sets and items.
+- **Merging & Reality Fusion:** Convert run progress into permanent multipliers to push further toward rarer rolls.
 
 ## Common
 
