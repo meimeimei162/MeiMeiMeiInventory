@@ -1,6 +1,28 @@
+extends: default
+
 configuration:
   pageTitle: Mei Mei Incremental
   theme:
     colors:
       lightMode:
         light: "#ffffff"
+        lightgray: "#eaecf0"
+        gray: "#72777d"
+        darkgray: "#202122"
+        dark: "#000000"
+        secondary: "#0645ad"
+        tertiary: "#0b0080"
+      darkMode:
+        light: "#ffffff"
+        lightgray: "#eaecf0"
+        gray: "#72777d"
+        darkgray: "#202122"
+        dark: "#000000"
+        secondary: "#0645ad"
+        tertiary: "#0b0080"
+
+plugins:
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/darkmode"
+    enabled: false
