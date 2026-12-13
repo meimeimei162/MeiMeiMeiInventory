@@ -1,0 +1,10 @@
+[
+  {
+    "version": "1.0.1",
+    "date": "2026-12-13",
+    "added": ["New Mei: Example Mei"],
+    "changed": ["Basic Pack cost changed from 250M to 300M"],
+    "fixed": ["Fixed the Mei Pack card not showing"],
+    "removed": []
+  }
+]
