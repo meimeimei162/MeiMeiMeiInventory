@@ -4,22 +4,17 @@ configuration:
   pageTitle: Mei Mei Incremental
   theme:
     colors:
-      lightMode:
-        light: "#ffffff"
-        lightgray: "#eaecf0"
-        gray: "#72777d"
-        darkgray: "#202122"
-        dark: "#000000"
-        secondary: "#0645ad"
-        tertiary: "#0b0080"
-      darkMode:
-        light: "#ffffff"
-        lightgray: "#eaecf0"
-        gray: "#72777d"
-        darkgray: "#202122"
-        dark: "#000000"
-        secondary: "#0645ad"
-        tertiary: "#0b0080"
+      lightMode: &gamePalette
+        light: "#141414"        # page background
+        lightgray: "#2d2d2d"    # borders, code blocks, table headers
+        gray: "#969696"         # muted text
+        darkgray: "#e6e6e6"     # body text
+        dark: "#ffffff"         # headings
+        secondary: "#ffd246"    # links (gold)
+        tertiary: "#be8cff"     # link hover (ƒ purple)
+        highlight: "rgba(255, 210, 70, 0.15)"
+        textHighlight: "#ffd24666"
+      darkMode: *gamePalette
 
 plugins:
   - source: "@quartz-community/graph"
