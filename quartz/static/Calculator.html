@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mei Mei Incremental Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#141414;--p:#232323;--b:#464646;--sel:#5f5f5f;--m:#969696;--a:#ffd246;--f:#be8cff;font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif}
+body.f{--a:var(--f)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;padding:12px;font-size:17px;line-height:1.35}
+main{max-width:780px;margin:auto}h1{margin:0 0 10px;font-size:1.6rem;text-align:center}
+button{font:inherit;color:#fff;background:var(--b);border:0;padding:10px;cursor:pointer;transition:transform .12s}
+button:hover{transform:scale(1.045)}button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin-bottom:10px}
+.nav button[aria-pressed=true]{background:var(--sel);color:var(--a)}
+.pn{background:var(--p);padding:14px;margin-bottom:10px}.pn h2{margin:0 0 10px;font-size:1.1rem}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.g+h2{margin-top:14px}
+label{display:block;color:var(--m);font-size:.88rem;margin-bottom:3px}
+input,select{width:100%;background:var(--bg);color:#fff;border:1px solid var(--b);padding:8px;font:inherit}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:#303030}
+.row:nth-child(even){background:var(--b)}.row span{color:var(--m)}.row b{text-align:right;word-break:break-word}
+.row.hl{background:var(--bg);border-left:4px solid var(--a)}.hl b{color:var(--a);font-size:1.35rem}
+.bar{height:4px;background:#2d2d2d}.bar i{display:block;height:100%;background:var(--a)}
+.q{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.q button{padding:5px 12px}
+.nt{color:var(--m);font-size:.88rem;margin:10px 0 0}
+</style></head><body><main>
+<h1>Mei Mei Incremental Calculator</h1>
+<div class="nav" id="nav"></div><div id="form"></div><div id="out"></div>
+<p class="nt">Formulas are taken from the game's code. Number boxes with text accept 5e12 or 250B style values.</p>
+</main><script>
+const $=id=>document.getElementById(id);
+const SU=["","K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc","UDc","DDc","TDc","QaDc","QiDc","SxDc","SpDc","OcDc","NoDc","Vg","UVg","DVg","TVg","QaVg","QiVg","SxVg","SpVg","OcVg","NoVg","Tg","UTg","DTg"];
+function fmt(n){if(!isFinite(n))return"Too large";if(n<999.95)return n===Math.floor(n)?n.toFixed(0):n.toFixed(1);let i=Math.floor(Math.log10(n)/3),s=n/10**(i*3);if(s>=999.995){i++;s=n/10**(i*3)}return i>=SU.length?n.toExponential(2):s.toFixed(2)+SU[i]}
+function parse(t){t=String(t).trim().replace(/,/g,"");if(!t)return 0;const m=t.match(/^([0-9]*\.?[0-9]+(?:e[+-]?\d+)?)\s*([a-z]*)$/i);if(!m)return NaN;let v=parseFloat(m[1]);if(m[2]){const i=SU.findIndex(s=>s&&s.toLowerCase()===m[2].toLowerCase());if(i<0)return NaN;v*=10**(i*3)}return v}
+const P=id=>{const v=parse($(id).value);return isNaN(v)?0:Math.max(0,v)};
+const N=(id,mx=1e9)=>Math.max(0,Math.min(mx,Math.floor(Number($(id).value)||0)));
+const F=(id,l,v=0,mx)=>`<div><label for=${id}>${l}</label><input id=${id} type=number min=0 ${mx?"max="+mx:""} value=${v}></div>`;
+const T=(id,l,v="")=>`<div><label for=${id}>${l}</label><input id=${id} value="${v}" autocomplete=off></div>`;
+const S=(id,l,o)=>`<div><label for=${id}>${l}</label><select id=${id}>${o.map((x,i)=>`<option value=${i}>${x}</option>`).join("")}</select></div>`;
+const R=(k,v,c="")=>`<div class="row ${c}"><span>${k}</span><b>${v}</b></div>`;
+const PN=(h,body)=>`<div class=pn><h2>${h}</h2><div class=g>${body}</div></div>`;
+const pct=p=>p>=.0001?(p*100).toFixed(p>=.1?1:3)+"%":(p*100).toExponential(2)+"%";
+const fill=(id,list,keep)=>{$(id).innerHTML=list.map((x,i)=>`<option value=${i}>${x}</option>`).join("")};
+
+const MEI=["Baby Mei","Toddler Mei","Kid Mei","Student Mei","Intern Mei","Worker Mei","Chef Mei","Artist Mei","Engineer Mei","Manager Mei","Boss Mei","Mei Duo","Mei Squad","Mei Mob","Mei Gang","Mei Crowd","Mei Parade","Mei Festival","Mei Workshop","Mei Factory","Mei Mall","Mei Village","Mei Town","Mei City","Mei Metropolis","Mei Nation","Mei Continent","Mei Planet","Mei Moon","Mei Star","Mei Solar System","Mei Galaxy","Mei Nebula","Mei Cluster","Mei Universe","Mei Dimension","Mei Multiverse","Mei Deity","Mei Pantheon","Mei Omniverse"];
+const FN=["Fractal Mei","Fragment Mei","Shard Mei","Prism Mei","Echo Mei","Rift Mei","Mirror Mei","Lattice Mei","Vortex Mei","Aether Mei","Nexus Mei","Axiom Mei","Zero Mei","Origin Mei"];
+const MD=[{u:"Meis",nm:MEI,cap:150,ms:1.25,mc:16,b:i=>10**(i<=20?i:20+(i-20)*1.5),g:i=>Math.min(1.28+(i-1)*.03,1.75),L:["Bulk Deals level (max 25)","Merchants assigned (max 25)","Haggler rank (max 5)"],X:[25,25,5],d:v=>Math.max(.4,1-v[0]*.012-v[1]*.005-v[2]*.01)},
+{u:"ƒ",nm:FN,cap:100,ms:1.5,mc:10,b:i=>100*12**(i-1),g:i=>Math.min(1.45+(i-1)*.035,1.9),L:["Fractal Bargain level (max 20)"],X:[20],d:v=>Math.max(.4,1-v[0]*.015)}];
+
+const RN=["Common","Uncommon","Rare","Epic","Legendary","Mythical","Divine","Celestial","Exotic","Transcendent","SECRET","Uber","Eldritch","Abyssal","Primordial","Ineffable","Cataclysmic","Apotheosis","Ouroboros","Akashic","Eschaton","Nonpareil"];
+const RC=["#c8c8c8","#7deb7d","#6eaaff","#be7dff","#ffbe46","#ff6e96","#ffeba0","#96f0ff","#ff783c","#fff","#ff4646","#ff2da0","#8cff3c","#3cc8ff","#c864ff","#ffa028","#ffff78","#fff","#5affbe","#ffbeff","#ffe178","#6b6b6b"];
+const BW=[[1000,14],[450,12],[160,13],[60,10],[20,9],[6,9],[1.8,7],[.5,7],[.12,6],[.02,5],[.003,6]];
+const ONE=["5e7,6.5e7,8e7,1e8,1.2e8,1.5e8,2e8,2.5e8,5e8,6e8,7.5e8,1e9,3e9,3.5e9,4e9,5e9","6e9,8e9,9e9,1e10,1.11e10,1.5e10,1.3e10,2.5e10,2e10,3.15e10,1.8e10,2.2e10,2.8e10","1e11,3.37e11,5e11,1e12,6e12,2e12,3.3e13,2e13,1e14,4e13,1.75e14,3e14,3.5e14,5e14,7.05e14,6e14,8e14","1e15,5e15,2.5e15,1e16,5e16,1e17,2e17,8e16,3e16,1.5e17,4e17,3e17","6e17,3e18,1e18,5e19,1.2e20,3.03e20,7.07e20,1e21,1e22,4e22,5e23,1e24,1e25,5e25,1e26,5e27,1e28","1e39,5e40,2e40,2.1e41,3e41,1e42,1e44,5e43,1e43","5e45,1e49,1e51,1e52,1e54,1e56,5e57,8e60,1e60,5e62,1e63","1e66,1e68,3e69,1e70,1e72,1e73,1e74","1e77,1e79,1e80,1e82,1e83,1e85,3e86","1e90,1e96","1e300"];
+const TB=BW.map(([w,c])=>w*c),BT=TB.reduce((a,b)=>a+b,0);
+const sc=o=>Math.max(1,Math.floor(5e7*Math.exp(Math.log(2e12/5e7)*(o>5e7?Math.max(0,Math.log(o/5e7)/Math.log(1e63/5e7)):0))+.5));
+ONE.forEach(s=>TB.push(s.split(",").reduce((a,x)=>a+BT/sc(+x),0)));
+const PK=[["Starter",5e6,.9,1],["Basic",2.5e8,1,1],["Royal",2.5e10,1.25,1],["Cosmic",2.5e12,1.4,2],["Void",2.5e15,1.6,3],["Divine",2.5e18,1.8,4],["Infinity",2.5e22,2,5],["Omega",2.5e27,2.2,6],["Eclipse",2.5e32,2.4,7],["Genesis",2.5e38,2.6,8],["Paradox",2.5e45,2.8,9],["Final",2.5e55,3,10],["Uber",2.5e62,3.2,12],["Eldritch",2.5e70,3.4,13],["Abyssal",2.5e78,3.6,14],["Primordial",2.5e85,3.8,15],["Ineffable",2.5e91,4,16],["Cataclysmic",2.5e95,8,17],["Apotheosis",2.5e98,25,18],["Ouroboros",2.5e110,30,19],["Akashic",2.5e125,35,20],["Eschaton",2.5e145,40,21],["Mei",1e300,1500,250],["ƒ Fortune",2500,100,8,.002],["ƒ Fate",5e4,250,11,.005],["ƒ Fable",8e5,600,14,.012],["ƒ Fantasia",1.5e7,1500,17,.03],["ƒ Fathom",4e8,4000,19,.075],["ƒ Finality",1.5e10,12000,20,.15]];
+const UP=[["Click Power","+20% click gain per level",25,1e3,1.75],["Mei Engine","+5% production per level",25,25e3,1.9],["Bulk Deals","-1.2% tier prices per level",25,1e5,2],["Lucky Charm","+3% pack luck per level",25,1e8,2.2],["Overclock","+12% automation speed per level",15,5e6,2],["Statue Polish","+6% statues per merge per level",20,1e7,2.1],["Lucky Clicks","+1% chance for 5x clicks per level",25,5e6,1.9],["Frenzy Master","+1.5s frenzy time per level",15,2e7,2],["Mei Magnet","+10% wandering rewards per level",20,3e7,2.1],["Night Shift","+4% offline earnings per level",15,1e8,2.2],["Gene Lab","+3% mutation bonuses per level",20,5e8,2.2]];
+const FU=[["Prism Engine","+20% ƒ production per level",25,50,2],["Aether Lens","+10% ƒ Meis boost per level",25,150,2],["Fusion Catalyst","+8% ƒ from fusing per level",20,350,2.1],["Fractal Bargain","-1.5% ƒ tier prices per level",20,700,2],["Fortune Thread","+5% ƒ pack luck per level",20,1400,2.2],["Collector's Eye","+0.1% special drop chance per level",15,5e3,2.3],["Rift Anchor","+10% rift rewards per level",15,1e4,2.2]];
+const SK=[["Awakening","+10% production",1,1],["Efficient Mei","+8% production per rank",5,2],["Mass Output","x1.12 production per rank",3,5],["Milestone Mastery","+0.02 to the milestone multiplier per rank",3,8],["Mei Crown","x1.5 production",1,15],["Overdrive","+6% automation speed per rank",5,5],["Strong Fingers","+15% click power per rank",5,2],["Lucky Fingers","+1% crit chance per rank",5,4],["Critical Mass","+1x crit multiplier per rank",3,6],["Fortune","+4% pack luck per rank",5,3],["Scout's Eye","+2% mutation event chance per rank",5,4],["Gene Splice","+4% mutation bonuses per rank",5,6],["Frenzy Fuel","+2s frenzy time per rank",5,4],["Magnetism","+10% wandering rewards per rank",5,4],["Haggler","-1% tier prices per rank",5,3],["Pack Saver","-1% pack prices per rank",5,4],["Night Owl","+5% offline earnings per rank",5,5],["Statue Crafter","+5% statues per merge and +2 merge cap per rank",5,6]];
+const fboost=(life,lens)=>(1+Math.min(life,1e12)**.35*.05)*(1+lens*.1);
+const fgain=(run,cat)=>run<1e61?0:Math.floor((Math.log10(run)-59)**1.7/3*(1+cat*.08));
+
+const TABS={
+tiers:{n:"Tiers",
+h:()=>PN("Tier cost",S("md","Currency",["Meis tiers","ƒ tiers"])+S("tr","Tier",[])+F("bt","Bought so far (buy bar count, not Owned)")+F("am","How many more to buy",10)+T("mo","Your currency (optional)")+F("d0","")+F("d1","")+F("d2",""))+`<div class=q>${[1,5,10,25,50,100].map(q=>`<button data-q=${q}>${q}</button>`).join("")}</div>`,
+i(){const m=N("md",1);fill("tr",MD[m].nm.map((x,i)=>`${i+1}. ${x}`));MD[m].X.concat([0,0,0]).slice(0,3).forEach((x,i)=>{$("d"+i).parentElement.style.display=x?"":"none";if(x){$("d"+i).previousElementSibling.textContent=MD[m].L[i];$("d"+i).value=0}})},
+c(){const m=MD[N("md",1)];document.body.classList.toggle("f",m.u=="ƒ");const t=N("tr",m.nm.length-1)+1,b=N("bt",m.cap),w=Math.max(1,N("am")),ds=m.d(m.X.map((x,i)=>x?N("d"+i,x):0)),g=m.g(t),A=m.b(t)*ds*g**b,room=m.cap-b,n=Math.min(w,room),S=k=>A*(g**k-1)/(g-1),ms=Math.min(Math.floor(b/10),m.mc);
+let o=room<=0?R("Status","Maxed ("+m.cap+" bought)","hl"):R("Total cost for "+n,fmt(S(n))+" "+m.u,"hl")+R("Next purchase",fmt(A)+" "+m.u)+R("Last purchase",fmt(A*g**(n-1))+" "+m.u)+R("Bought after",(b+n)+" / "+m.cap)+R("Milestones gained",Math.floor((b+n)/10)-Math.floor(b/10))+R("Output multiplier now / after",`×${fmt(m.ms**ms)} / ×${fmt(m.ms**Math.min(Math.floor((b+n)/10),m.mc))}`)+R("Price growth / discount",`×${g.toFixed(3)} / ${((1-ds)*100).toFixed(1)}%`)+`<div class=bar><i style="width:${(b+n)%10*10}%"></i></div>`;
+const mo=P("mo");if(mo>0&&room>0){let k=Math.max(0,Math.min(room,Math.floor(Math.log(1+mo*(g-1)/A)/Math.log(g))));o+=R("You can afford",k?`${k} (${fmt(S(k))} ${m.u})`:"None yet")}
+if(w>room&&room>0)o+=R("Note","Only "+room+" purchases left, total covers that many");return o}},
+
+packs:{n:"Packs",
+h:()=>PN("Pack odds",S("pk",[ "Pack"][0],PK.map(p=>p[0]+" Pack"))+S("oc","Open amount",[1,5,10,25])+T("mo","Your currency (optional)")+F("lc","Lucky Charm level",0,25)+F("sc","Scholars assigned",0,25)+F("fo","Fortune skill rank",0,5)+T("an","Anomalies set bonus (%)",0)+F("ft","Fortune Thread level (ƒ packs)",0,20)+F("ce","Collector's Eye level (ƒ packs)",0,15)+F("pa","Packers assigned",0,25)+F("ps","Pack Saver rank",0,5)),
+c(){const p=PK[N("pk",PK.length-1)],f=p.length>4;document.body.classList.toggle("f",f);const lb=N("lc",25)*.03+N("sc",25)*.005+N("fo",5)*.04+P("an")/100+(f?N("ft",20)*.05:0),luck=Math.max(.1,p[2]*(1+lb)),focus=1+Math.max(0,p[3]-1)*.12,price=f?p[1]:Math.floor(p[1]*Math.max(.75,1-N("pa",25)*.006-N("ps",5)*.01)),cnt=[1,5,10,25][N("oc",3)];
+const w=TB.map((b,i)=>b*luck**(i*.25)*(i+1>=p[3]?focus:1)),tot=w.reduce((a,b)=>a+b,0);
+let o=R("Price per pack",fmt(price)+(f?" ƒ":" Meis"),"hl")+R(`Cost for ${cnt}`,fmt(price*cnt))+R("Effective luck",`×${fmt(luck)}`)+R("Focus boost",p[3]<23?`×${focus.toFixed(2)} on ${RN[p[3]-1]}+`:"None");
+if(f)o+=R("Special Mei chance per pack",pct(Math.min(.5,p[4]+N("ce",15)*.001)));
+const mo=P("mo");if(mo>0)o+=R("You can afford",fmt(Math.floor(mo/price))+" packs");
+return o+w.map((x,i)=>R(`<span style="color:${RC[i]}">${RN[i]}</span>`,`${pct(x/tot)} · 1 in ${fmt(tot/x)}`)).join("")}},
+
+merge:{n:"Merge",
+h:()=>PN("Merge",T("ru","Meis earned this run",1e8)+F("pl","Statue Polish level",0,20)+F("cr","Statue Crafter rank",0,5)+F("st","Mei Statues you own",0,250)),
+c(){const run=P("ru"),m=1+N("pl",20)*.06+N("cr",5)*.05,cap=25+N("cr",5)*2,cur=N("st",250),gain=Math.min(cap,Math.floor(Math.sqrt(run/5e6)*m)),nw=Math.min(250,cur+gain),need=g=>5e6*(g/m)**2;
+let o=run>=1e61?R("Warning","Runs of 1e61+ must be fused before merging","hl"):R("Statues gained",gain,"hl");
+o+=R("Statues after",`${nw} / 250`)+R("Everything multiplier",`×${(1+cur*.05).toFixed(2)} → ×${(1+nw*.05).toFixed(2)}`)+R("Boost from this merge",`×${((1+nw*.05)/(1+cur*.05)).toFixed(3)}`)+R("Merge cap",cap+" per merge")+R("Meis needed for 1 statue",fmt(need(1)));
+if(gain<cap)o+=R("Meis needed for "+(gain+1),fmt(need(gain+1)));return o+R("Meis needed for max ("+cap+")",fmt(need(cap)))}},
+
+fusion:{n:"Fusion",
+h:()=>PN("Fusion",T("ru","Meis earned this run",1e61)+F("ca","Fusion Catalyst level",0,20)+T("li","Lifetime ƒ so far",0)+F("le","Aether Lens level",0,25)),
+c(){document.body.classList.add("f");const run=P("ru"),ca=N("ca",20),k=1+ca*.08,gain=fgain(run,ca),li=P("li"),le=N("le",25),nxt=Math.max(1e61,10**(((gain+1)*3/k)**(1/1.7)+59));
+let o=gain>=1?R("ƒ from fusing",fmt(gain),"hl"):R("Status","Need 1e61 Meis in a run","hl");
+o+=R("Meis needed for "+(gain+1)+" ƒ",fmt(nxt))+R("Rift reward (base)",fmt(Math.max(1,Math.floor(gain*.05)))+" ƒ")+R("ƒ boost to Meis",`×${fboost(li,le).toFixed(3)} → ×${fboost(li+gain,le).toFixed(3)}`);
+return o+[61,65,70,80,90,100,150,200,300].map(e=>R("Run of 1e"+e,fmt(fgain(10**e,ca))+" ƒ")).join("")}},
+
+upg:{n:"Upgrades",
+h:()=>PN("Level cost",S("kd","Type",["Meis upgrades","ƒ upgrades","Skill tree"])+S("it","Item",[])+F("cu","Current level",0)+F("tg","Target level",1)+T("mo","Your currency (optional)")+T("li","Lifetime Meis (skill points)",0)+F("go","Goals completed",0)+F("me","Merges done",0)),
+i(){const k=N("kd",2),l=[UP,FU,SK][k];fill("it",l.map(x=>x[0]));$("cu").value=0;$("tg").value=l[0][2]},
+c(){const k=N("kd",2),l=[UP,FU,SK][k],it=l[N("it",l.length-1)],cap=it[2],cu=N("cu",cap),tg=Math.min(cap,Math.max(cu,N("tg"))),cost=j=>k<2?Math.floor(it[3]*it[4]**j):it[3]+j,u=["Meis","ƒ","pts"][k];document.body.classList.toggle("f",k==1);
+let sum=0;for(let j=cu;j<tg;j++)sum+=cost(j);let o=R(`Cost ${cu} → ${tg}`,cu>=cap?"Maxed":fmt(sum)+" "+u,"hl")+R("Effect",it[1])+R("Max level",cap)+(cu<cap?R("Next level",fmt(cost(cu))+" "+u):"");
+const mo=P("mo");if(mo>0){let s=0,j=cu;while(j<cap&&s+cost(j)<=mo)s+=cost(j++);o+=R("You can reach level",`${j} (spends ${fmt(s)} ${u})`)}
+if(k==2){const lf=P("li");o+=R("Skill points earned",(lf>=1?Math.floor(Math.log10(lf)):0)+N("go")+Math.min(Math.floor(N("me")/2),50))}return o}},
+
+prod:{n:"Income",
+h:()=>PN("Production",F("b1","Baby Mei bought",0,150)+T("o1","Baby Mei owned",1)+F("st","Mei Statues",0,250)+F("mu","Mutation bonus (%)",0)+F("wk","Workers assigned",0,25)+F("en","Mei Engine level",0,25)+F("go","Goals completed")+F("s0","Awakening rank",0,1)+F("s1","Efficient Mei rank",0,5)+F("s2","Mass Output rank",0,3)+F("s3","Milestone Mastery rank",0,3)+F("s4","Mei Crown (0/1)",0,1)+T("li","Lifetime ƒ",0)+F("le","Aether Lens level",0,25)+F("zo","Zodiac set bonus (%)",0)+S("fz","Frenzy",["Off","On (×7)"]))
++PN("Clicking",F("cp","Click Power level",0,25)+F("ck","Clickers assigned",0,25)+F("c1","Strong Fingers rank",0,5)+F("el","Elemental set bonus (%)",0)+F("lk","Lucky Clicks level",0,25)+F("c2","Lucky Fingers rank",0,5)+F("c3","Critical Mass rank",0,3))
++PN("Offline",F("ns","Night Shift level",0,15)+F("gu","Guardians assigned",0,25)+F("no","Night Owl rank",0,5)+F("hr","Hours away",1)),
+c(){const g=1+N("st",250)*.05,mu=1+N("mu")/100,wk=1+N("wk",25)*.015,ac=1+N("go")*.015,fr=N("fz",1)?7:1,fb=fboost(P("li"),N("le",25)),sp=(1+N("s0",1)*.1+N("s1",5)*.08)*1.12**N("s2",3)*1.5**N("s4",1),
+common=g*mu*wk*(1+N("en",25)*.05)*ac*fr*sp*fb*(1+N("zo")/100),mil=(1.25+N("s3",3)*.02)**Math.min(Math.floor(N("b1",150)/10),16),ps=P("o1")*common*mil,
+click=g*mu*wk*ac*fr*(1+N("cp",25)*.2)*(1+N("ck",25)*.04)*(1+N("c1",5)*.15)*fb*(1+N("el")/100)*4,cc=Math.min(.5,Math.min(.25,N("lk",25)*.01)+N("c2",5)*.01),cm=5+N("c3",3),
+orate=Math.min(1,.25+N("ns",15)*.04+N("gu",25)*.01+N("no",5)*.05),secs=Math.min(14400,N("hr")*3600);document.body.classList.remove("f");
+return R("Meis per second",fmt(ps),"hl")+R("Production multiplier",`×${fmt(common)}`)+R("Baby Mei milestone bonus",`×${fmt(mil)}`)+R("Meis per hour",fmt(ps*3600))+R("Click gain",fmt(click))+R("Crit chance / multiplier",`${(cc*100).toFixed(0)}% / ×${cm}`)+R("Average click",fmt(click*(1+cc*(cm-1))))+R("Offline rate",(orate*100).toFixed(0)+"% (max 4 hours counted)")+R("Offline earnings",fmt(ps*secs*orate)+" Meis")}}
+};
+
+let cur="tiers";
+function show(t){cur=t;$("nav").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==t));$("form").innerHTML=TABS[t].h();TABS[t].i&&TABS[t].i();calc()}
+function calc(){$("out").innerHTML=`<div>${TABS[cur].c()}</div>`}
+$("nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t=${k} aria-pressed=false>${v.n}</button>`).join("");
+$("nav").onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);
+$("form").addEventListener("input",e=>{if(e.target.id=="md"||e.target.id=="kd"||e.target.id=="it"&&cur=="upg"){if(e.target.id=="it"){const l=[UP,FU,SK][N("kd",2)];$("cu").value=0;$("tg").value=l[N("it",l.length-1)][2]}else TABS[cur].i()}calc()});
+$("form").addEventListener("click",e=>{if(e.target.dataset.q){$("am").value=e.target.dataset.q;calc()}});
+show("tiers");
+</script></body></html>
