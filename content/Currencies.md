@@ -21,3 +21,4 @@ Meis are the starter currency in Mei Mei Incremental and are not the same as [[C
 
 ## Production
 Production is an idle method for generating currency of any kind through [[Tiers]].
+yeah... BRTOINGGGG
